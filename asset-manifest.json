@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/TrainLinkIT/static/css/main.bdf7ecb9.css",
-    "main.js": "/TrainLinkIT/static/js/main.0c2c5efc.js",
+    "main.js": "/TrainLinkIT/static/js/main.a2774bce.js",
     "index.html": "/TrainLinkIT/index.html",
     "main.bdf7ecb9.css.map": "/TrainLinkIT/static/css/main.bdf7ecb9.css.map",
-    "main.0c2c5efc.js.map": "/TrainLinkIT/static/js/main.0c2c5efc.js.map"
+    "main.a2774bce.js.map": "/TrainLinkIT/static/js/main.a2774bce.js.map"
   },
   "entrypoints": [
     "static/css/main.bdf7ecb9.css",
-    "static/js/main.0c2c5efc.js"
+    "static/js/main.a2774bce.js"
   ]
 }
