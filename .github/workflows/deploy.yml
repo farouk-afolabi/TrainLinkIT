@@ -1,41 +1,33 @@
-name: Deploy Vanilla JavaScript PWA Budget Planner
+name: Deploy React App to GitHub Pages
 
 on:
-  workflow_dispatch:
   push:
     branches:
-      - main
+      - main  
 
-  
+permissions:
+  contents: write  
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Install Dependencies (if any)
-        run: |
-          if [ -f package.json ]; then
-            npm install
-          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
 
-      - name: Build Project (if any build step exists)
-        run: |
-          if [ -f package.json ]; then
-            npm run build
-          fi
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build the app
+        run: npm run build
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./
-
-      - name: Upload logs
-        run: |
-          mkdir logs
-          echo "Logs uploaded on $(date)" > logs/summary.log
-          tar -czf logs.tar.gz logs
-        continue-on-error: true
+        run: npm run deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
