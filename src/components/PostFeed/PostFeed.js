@@ -1,3 +1,4 @@
+import { avatarSrc } from '../../avatar';
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { db, auth } from "../../firebase";
@@ -20,7 +21,7 @@ import { FaHeart, FaComment } from "react-icons/fa";
 function PostFeed({ title }) {
   const [newPost, setNewPost] = useState("");
   const [posts, setPosts] = useState([]);
-  const [userProfilePic, setUserProfilePic] = useState("/profilepic.png");
+  const [userProfilePic, setUserProfilePic] = useState(process.env.PUBLIC_URL + "/profilepic.png");
   const [userFullName, setUserFullName] = useState("Anonymous");
 
   // Fetch user data (including profile picture and business name)
@@ -36,13 +37,13 @@ function PostFeed({ title }) {
 
         return {
           fullName,
-          profilePic: userData.profilePic || "/profilepic.png",
+          profilePic: userData.profilePic || process.env.PUBLIC_URL + "/profilepic.png",
         };
       }
-      return { fullName: "Anonymous", profilePic: "/profilepic.png" };
+      return { fullName: "Anonymous", profilePic: process.env.PUBLIC_URL + "/profilepic.png" };
     } catch (error) {
       console.error("Error fetching user:", error);
-      return { fullName: "Anonymous", profilePic: "/profilepic.png" };
+      return { fullName: "Anonymous", profilePic: process.env.PUBLIC_URL + "/profilepic.png" };
     }
   };
 
@@ -151,7 +152,7 @@ function PostFeed({ title }) {
         <div className="post-creation-header">
           <div className="post-creation-header-second">
             <img
-              src={userProfilePic}
+              src={avatarSrc(userProfilePic)}
               alt="Your Profile"
               width="50"
               height="50"
@@ -178,7 +179,7 @@ function PostFeed({ title }) {
               <Link to={`/profile/${post.userId}`} className="post-link">
                 <div className="post-header">
                   <img
-                    src={post.profilePic}
+                    src={avatarSrc(post.profilePic)}
                     alt="Profile"
                     width="50"
                     height="50"

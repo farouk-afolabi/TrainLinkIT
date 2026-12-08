@@ -1,3 +1,4 @@
+import { avatarSrc } from '../../avatar';
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { auth, db } from "../../firebase";
@@ -34,7 +35,7 @@ function Profile() {
             setUserData({
               ...userDoc.data(),
               // Ensure profilePic has a fallback
-              profilePic: userDoc.data().profilePic || "/profilepic.png",
+              profilePic: userDoc.data().profilePic || process.env.PUBLIC_URL + "/profilepic.png",
             });
           } else {
             setError("User data not found");
@@ -79,10 +80,10 @@ function Profile() {
         {/* Profile Picture with fallback */}
         <div className="profile-picture">
           <img
-            src={userData.profilePic}
+            src={avatarSrc(userData.profilePic)}
             alt="Profile"
             onError={(e) => {
-              e.target.src = "/profilepic.png";
+              e.target.src = process.env.PUBLIC_URL + "/profilepic.png";
             }}
           />
         </div>

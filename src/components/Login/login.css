@@ -123,6 +123,20 @@ img.logo {
   color: #15243b;
 }
 
+/* Demo account button: outlined so it reads as the secondary action */
+.form button.demo-button {
+  margin-top: 10px;
+  background-color: transparent;
+  color: #15243b;
+  border: 2px solid #15243b;
+  font-size: 16px;
+}
+
+.form button.demo-button:hover {
+  background-color: #15243b;
+  color: #ffc750;
+}
+
 /* Navigation Link */
 p {
   text-align: center;

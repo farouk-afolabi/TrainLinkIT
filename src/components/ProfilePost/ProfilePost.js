@@ -161,7 +161,7 @@ function ProfilePost() {
             <div key={post.id} className="post">
               <div className="post-header">
                 <img
-                  src="/profilepic.png"
+                  src={process.env.PUBLIC_URL + "/profilepic.png"}
                   alt="Profile"
                   width="50"
                   height="50"
