@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { auth } from '../../firebase'; // Import Firebase auth
 import { signInWithEmailAndPassword } from 'firebase/auth'; // Import Firebase sign-in function
 
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../demo';
 import './login.css'
 function Login() {
   const navigate = useNavigate();
@@ -17,6 +18,17 @@ function Login() {
 
   const handlePassword = (e) => {
     setPassword(e.target.value);
+  };
+
+  const handleDemoLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      await signInWithEmailAndPassword(auth, DEMO_EMAIL, DEMO_PASSWORD);
+      navigate("/home");
+    } catch (err) {
+      setError("The demo account is unavailable right now. Please register instead.");
+    }
   };
 
   const handleLogin = async (e) => {
@@ -38,7 +50,7 @@ function Login() {
   return (
     <div className="login-container">
       {/* Logo Image */}
-      <img src='/image073263.png' alt="description"  className='logo'/>
+      <img src={process.env.PUBLIC_URL + "/image073263.png"} alt="description"  className='logo'/>
 
       <div className="login-form">
         <h2>LOGIN</h2>
@@ -69,6 +81,9 @@ function Login() {
           {error && <p className="error-message">{error}</p>}
 
           <button type="submit" onClick={handleLogin}>LOGIN</button>
+          <button type="button" className="demo-button" onClick={handleDemoLogin}>
+            TRY THE DEMO ACCOUNT
+          </button>
         </form>
 
         <p>

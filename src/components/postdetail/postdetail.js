@@ -1,3 +1,4 @@
+import { avatarSrc } from '../../avatar';
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { db, auth } from "../../firebase";
@@ -49,7 +50,7 @@ const PostDetail = () => {
           author: userSnap.exists()
             ? `${userSnap.data().firstName} ${userSnap.data().lastName}`
             : "Unknown",
-            userProfilePic: userSnap.exists() ? userSnap.data().userProfilePic : "/profilepic.png",
+            userProfilePic: userSnap.exists() ? userSnap.data().userProfilePic : process.env.PUBLIC_URL + "/profilepic.png",
 
           ...postData,
         });
@@ -98,7 +99,7 @@ const PostDetail = () => {
   
       const userData = userSnap.data();
       const userName = `${userData.firstName} ${userData.lastName}`;
-      const userProfilePic = userData.userProfilePic || "/profilepic.png";
+      const userProfilePic = userData.userProfilePic || process.env.PUBLIC_URL + "/profilepic.png";
   
       await addDoc(collection(db, "posts", postId, "comments"), {
         text: comment,
@@ -150,7 +151,7 @@ const PostDetail = () => {
         <div className="post-detail">
           <div className="post-header">
             <Link to={`/profile/${post.userId}`} className="author-info">
-            <img src={post.userProfilePic} alt="Profile" className="profilepic" width="50" height="50" onError={(e) => (e.target.src = "/profilepic.png")} />
+            <img src={avatarSrc(post.userProfilePic)} alt="Profile" className="profilepic" width="50" height="50" onError={(e) => (e.target.src = process.env.PUBLIC_URL + "/profilepic.png")} />
 
               <div>
                 <h2>{post.author}</h2>
@@ -168,7 +169,7 @@ const PostDetail = () => {
             {comments.length > 0 ? (
               comments.map((cmt) => (
                 <div key={cmt.id} className="comment">
-                  <img src={cmt.userProfilePic} alt="User" className="comment-pic" width="40" height="40" />
+                  <img src={avatarSrc(cmt.userProfilePic)} alt="User" className="comment-pic" width="40" height="40" />
                   <div>
                     <strong>{cmt.userName}</strong>
                     <p className="post-content">{cmt.text}</p>

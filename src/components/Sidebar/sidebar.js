@@ -100,7 +100,7 @@ function Sidebar() {
       {(!isCollapsed || windowWidth > 1000) && (
         <div className="sidebar-content">
           <div className="logo-container">
-            <img src="/image073263.png" alt="logo" className="logoSidebar" />
+            <img src={process.env.PUBLIC_URL + "/image073263.png"} alt="logo" className="logoSidebar" />
           </div>
 
           <div className="search-container">

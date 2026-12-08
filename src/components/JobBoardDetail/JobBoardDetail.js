@@ -1,3 +1,4 @@
+import { avatarSrc } from '../../avatar';
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { db, auth } from "../../firebase";
@@ -50,7 +51,7 @@ const JobBoardDetail = () => {
           author: userSnap.exists()
             ? `${userSnap.data().firstName} ${userSnap.data().lastName}`
             : "Unknown",
-          userProfilePic: userSnap.exists() ? userSnap.data().userProfilePic : "/profilepic.png",
+          userProfilePic: userSnap.exists() ? userSnap.data().userProfilePic : process.env.PUBLIC_URL + "/profilepic.png",
           ...postData,
         });
       }
@@ -97,7 +98,7 @@ const JobBoardDetail = () => {
 
       const userData = userSnap.data();
       const userName = `${userData.firstName} ${userData.lastName}`;
-      const userProfilePic = userData.userProfilePic || "/profilepic.png";
+      const userProfilePic = userData.userProfilePic || process.env.PUBLIC_URL + "/profilepic.png";
 
       await addDoc(collection(db, "posts", jobId, "comments"), {
         text: comment,
@@ -162,12 +163,12 @@ const JobBoardDetail = () => {
           <div className="post-header-jobDetails">
             <Link to={`/profile/${post.userId}`} className="author-info-jobDetails">
               <img
-                src={post.userProfilePic}
+                src={avatarSrc(post.userProfilePic)}
                 alt="Profile"
                 className="profilepic-jobDetails"
                 width="50"
                 height="50"
-                onError={(e) => (e.target.src = "/profilepic.png")}
+                onError={(e) => (e.target.src = process.env.PUBLIC_URL + "/profilepic.png")}
               />
               <div>
                 <h2>{post.author}</h2>
@@ -185,7 +186,7 @@ const JobBoardDetail = () => {
               comments.map((cmt) => (
                 <div key={cmt.id} className="comment-jobDetails">
                   <img
-                    src={cmt.userProfilePic}
+                    src={avatarSrc(cmt.userProfilePic)}
                     alt="User"
                     className="comment-pic-jobDetails"
                     width="40"

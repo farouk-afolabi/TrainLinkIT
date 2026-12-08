@@ -1,3 +1,4 @@
+import { avatarSrc } from '../../avatar';
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom"; // Import Link for navigation
 import { db, auth } from "../../firebase";
@@ -22,7 +23,7 @@ function JobBoard({ title }) {
   const [language, setLanguage] = useState("");
   const [link, setLink] = useState("");
   const [posts, setPosts] = useState([]);
-  const [userProfilePic, setUserProfilePic] = useState("/profilepic.png");
+  const [userProfilePic, setUserProfilePic] = useState(process.env.PUBLIC_URL + "/profilepic.png");
   const [userFullName, setUserFullName] = useState("Anonymous");
   const [userType, setUserType] = useState(""); // Track user type
 
@@ -34,20 +35,20 @@ function JobBoard({ title }) {
         const userData = userDoc.data();
         return {
           fullName: `${userData.firstName} ${userData.lastName}`,
-          profilePic: userData.profilePic || "/profilepic.png",
+          profilePic: userData.profilePic || process.env.PUBLIC_URL + "/profilepic.png",
           userType: userData.userType || "freelancer", // Default to "freelancer" if not set
         };
       }
       return {
         fullName: "Anonymous",
-        profilePic: "/profilepic.png",
+        profilePic: process.env.PUBLIC_URL + "/profilepic.png",
         userType: "freelancer",
       };
     } catch (error) {
       console.error("Error fetching user:", error);
       return {
         fullName: "Anonymous",
-        profilePic: "/profilepic.png",
+        profilePic: process.env.PUBLIC_URL + "/profilepic.png",
         userType: "freelancer",
       };
     }
@@ -152,7 +153,7 @@ function JobBoard({ title }) {
           <div className="post-creation-jobBoard">
             <div className="post-creation-header-jobBoard">
               <img
-                src={userProfilePic}
+                src={avatarSrc(userProfilePic)}
                 alt="Your Profile"
                 width="50"
                 height="50"
@@ -224,7 +225,7 @@ function JobBoard({ title }) {
               <div key={post.id} className="post-jobBoard">
                 <div className="post-header-jobBoard">
                   <img
-                    src={post.profilePic}
+                    src={avatarSrc(post.profilePic)}
                     alt="Profile"
                     width="50"
                     height="50"

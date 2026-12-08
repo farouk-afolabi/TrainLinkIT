@@ -1,3 +1,4 @@
+import { avatarSrc, DEFAULT_AVATAR } from '../../avatar';
 import React, { useState, useEffect } from "react";
 import { db } from "../../firebase";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
@@ -53,8 +54,8 @@ const SuggestedFriends = ({ showAll }) => {
         const formattedUsers = filteredUsers.map((user) => {
           const profileImage =
             user.profilePic && user.profilePic !== ""
-              ? user.profilePic
-              : "profilePic.png";
+              ? avatarSrc(user.profilePic)
+              : DEFAULT_AVATAR;
           const displayName = (
             <div className="user-profile">
               <img

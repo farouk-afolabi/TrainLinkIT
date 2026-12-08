@@ -1,3 +1,4 @@
+import { avatarSrc, DEFAULT_AVATAR } from '../../avatar';
 import React, { useState, useEffect } from "react"; // Getting components from React
 import { db } from "../../firebase"; // Importing database from Firebase
 import { doc, getDoc } from "firebase/firestore";
@@ -51,8 +52,8 @@ const Followers = () => {
 
           const profileImage =
             userData.profilePic && userData.profilePic !== ""
-              ? userData.profilePic
-              : "profilePic.png"; // Use fallback image if profilePic is empty or undefined
+              ? avatarSrc(userData.profilePic)
+              : DEFAULT_AVATAR; // Use fallback image if profilePic is empty or undefined
 
           const fullName = (
             <div className="follower-info">
